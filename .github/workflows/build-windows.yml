@@ -1,0 +1,59 @@
+name: build-windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-x64:
+    # the game and its launcher, built as in the README's Building section,
+    # without a disc: build.py needs dw3_decomp next to the repo (at its
+    # DECOMP_COMMIT), llvm-mingw and SDL3's MinGW dev zip. Without data/ the
+    # exe keeps the game's tables and extracts the disc itself on first run
+    # (bring your own disc); tools/package.py is not run here — it refuses an
+    # exe that still holds the tables, which needs a disc to strip.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git describe --tags gives the launcher its version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: dw3_decomp next to the repo, at build.py's DECOMP_COMMIT
+        shell: pwsh
+        run: |
+          $sha = (Select-String -Path build.py -Pattern 'DECOMP_COMMIT = "([0-9a-f]{40})"').Matches[0].Groups[1].Value
+          git clone --quiet https://github.com/ReGame-Labs/dw3_decomp.git ../dw3_decomp
+          git -C ../dw3_decomp checkout --quiet $sha
+          git -C ../dw3_decomp submodule update --init --depth 1 external/psyq_headers
+      - name: llvm-mingw and SDL
+        shell: pwsh
+        run: |
+          curl.exe -sSL -o llvm.zip https://github.com/mstorsjo/llvm-mingw/releases/download/20250114/llvm-mingw-20250114-ucrt-x86_64.zip
+          Expand-Archive llvm.zip -DestinationPath $env:RUNNER_TEMP
+          "LLVM_MINGW=$env:RUNNER_TEMP\llvm-mingw-20250114-ucrt-x86_64" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          curl.exe -sSL -o sdl.zip https://github.com/libsdl-org/SDL/releases/download/release-3.4.16/SDL3-devel-3.4.16-mingw.zip
+          Expand-Archive sdl.zip -DestinationPath third_party
+      - name: build the x64 game and its launcher
+        run: |
+          python build.py --x64
+          python tools/build_launcher.py --x64
+      - name: pack dw2003-native-x64.zip
+        shell: pwsh
+        run: |
+          $stage = "dist\dw2003-native-x64"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          foreach ($f in "dw2003.exe", "dw3launcher.exe", "SDL3.dll", "dw2003.fill", "technique_visuals.ini") {
+            Copy-Item "build-x64\$f" $stage
+          }
+          foreach ($f in "README.md", "CREDITS.md", "CHANGELOG.md", "LICENSE", "native.ini.example") {
+            Copy-Item $f $stage
+          }
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath "dist\dw2003-native-x64.zip"
+          Get-Item "dist\dw2003-native-x64.zip" | ForEach-Object { "artifact: $($_.Name) $($_.Length) bytes" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dw2003-native-x64
+          path: dist/dw2003-native-x64.zip
