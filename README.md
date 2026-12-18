@@ -2,6 +2,12 @@
   <img src="docs/images/logo.png" alt="Digimon World 2003: native PC port" width="360">
 </p>
 
+> **Hinweis – eigener Zweig.** Dies ist der private Fork `andreas-blaettlinger/dw3-native-port`
+> auf Basis des Native-Ports von [Feerdus95/dw3-native-port](https://github.com/Feerdus95/dw3-native-port)
+> (MIT-Lizenz, © Feerdus). Aufbau auf dem Feerdus-Port, eigener Prozess (`AGENTS.md`,
+> `ARCHITECTURE.md`), eigene Build-Pipeline (`.github/workflows/build-windows.yml`).
+> Weiterhin **Bring your own disc**: keine Spieldaten im Repo oder in den Artefakt-Hinweisen.
+
 # Digimon World 2003: native PC port
 
 The PlayStation game (Europe, SLES-03936) running natively on Windows, built from the
