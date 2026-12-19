@@ -1,29 +1,31 @@
-/* Every option native.ini saves, read from it and written back when changed. Only what changed is written. */
+/* Every option native.ini saves, read from it and written back when changed. Only what changed is written.
+   The defaults mirror the game's first-run defaults (platform/gfx.c, platform/main.c): this fork's
+   beauty defaults, see ARCHITECTURE.md, so a fresh start without native.ini shows and resets to the same picture. */
 #include "launcher.h"
 
 enum { K_BOOL, K_FPS, K_TIMES, K_ICONS, K_PERCENT, K_FOCUS, K_NUMBER, K_FSR, K_UPMODE, K_RENDERER, K_GAME_LANG };
 
 static const struct { const char *key; Uint8 kind; short def, min, max, step; } DEF[O_COUNT] = {
-    [O_FPS] = {"fps", K_FPS, 50, 50, 60, 10},
+    [O_FPS] = {"fps", K_FPS, 60, 50, 60, 10},
     [O_FULLSCREEN] = {"fullscreen", K_BOOL, 0},
     [O_WINDOW] = {"scale", K_TIMES, 0, 0, 8, 1}, /* 0, Auto: no line, the biggest that fits the screen */
     [O_WIDESCREEN] = {"widescreen", K_BOOL, 0},
     [O_VSYNC] = {"vsync", K_BOOL, 1},
     [O_MOVIES] = {"smooth_movies", K_BOOL, 1},
-    [O_RESOLUTION] = {"render_scale", K_TIMES, 0, 0, 8, 1}, /* 0, Auto: no line, as the window up to 4 */
+    [O_RESOLUTION] = {"render_scale", K_TIMES, 4, 0, 8, 1}, /* the fork default is 4; 0, Auto: no line, the game's default */
     [O_PERSPECTIVE] = {"perspective", K_BOOL, 1},
     [O_SMOOTH_3D] = {"smooth_3d", K_BOOL, 1},
     [O_TRUE_COLOR] = {"true_color", K_BOOL, 1},
     [O_DITHER] = {"dither", K_BOOL, 1},
-    [O_SOFT_SHADOWS] = {"soft_shadows", K_BOOL, 0},
+    [O_SOFT_SHADOWS] = {"soft_shadows", K_BOOL, 1},
     [O_BATTLE_SHADOWS] = {"battle_shadows", K_BOOL, 1},
-    [O_BATTLE_SKY] = {"battle_sky", K_BOOL, 0},
-    [O_SHARPEN] = {"sharpen", K_NUMBER, 0, 0, 10, 1},
+    [O_BATTLE_SKY] = {"battle_sky", K_BOOL, 1},
+    [O_SHARPEN] = {"sharpen", K_NUMBER, 2, 0, 10, 1},
     [O_BRIGHTNESS] = {"brightness", K_NUMBER, 0, -10, 10, 1},
     [O_GAMMA] = {"gamma", K_NUMBER, 0, -10, 10, 1},
     [O_SATURATION] = {"saturation", K_NUMBER, 0, -10, 10, 1},
     [O_SCANLINES] = {"scanlines", K_NUMBER, 0, 0, 10, 1},
-    [O_SMAA] = {"smaa", K_BOOL, 0},
+    [O_SMAA] = {"smaa", K_BOOL, 1},
     [O_FSR] = {"fsr", K_FSR, 0, 0, 3, 1},
     [O_UP_MODE] = {"upscale_mode", K_UPMODE, 1, 0, 3, 1},
     [O_INTEGER] = {"integer_scale", K_BOOL, 0},

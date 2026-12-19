@@ -57,6 +57,25 @@ Lokale Mac-Alternative (falls Actions nicht verfügbar): `ghcr.io/msys2/msys2-x8
 - Weitere Dateien neben dem exe: `dw2003.fill` (Tabellenzeiger, muss neben dem exe bleiben), `stages.ini` (Himmel/Nebel der Kampfarenen, vom exe geschrieben, editierbar), `technique_visuals.ini` (Effektbilder der Mods), `launcher.ini`/`launcher.log`.
 - Fehlersuche: `launcher.log` ist immer an; Esc-Menü; `F10` schreibt `perf/battle_<time>.csv`. „The game's data doesn't match…" → `data/` löschen und Disk neu einlesen.
 
+### Fork-defaults (beauty defaults)
+
+Ein frischer Build **ohne** `native.ini` startet in diesem Fork sofort mit den geprüften Schön-Bild-Werten (vom Operator per Hand-Datei getestet und freigegeben, Notion-Aufgabe 21):
+
+| Schlüssel | Upstream-Standard | Fork-Standard |
+|---|---|---|
+| `fps` | 50 | **60** (NTSC_MODE, zuerst in `platform/main.c`: `s_fps60`) |
+| `render_scale` | „Fenstergröße, höchstens 4" (in `platform/main.c` aus dem Bildschirm abgeleitet) | **4** (fester Wert in `platform/main.c`, Ableitung ersetzt) |
+| `smaa` | 0 | **1** (`platform/gfx.c`: `g_smaa`) |
+| `sharpen` | 0 | **2** (`platform/gfx.c`: `g_sharpen`) |
+| `soft_shadows` | 0 | **1** (`platform/gfx.c`: `g_soft_shadows`) |
+| `battle_sky` | 0 | **1** (`platform/gfx.c`: `g_battle_sky`) |
+
+Unverändert wie upstream (_already-on_, daher nicht doppelt gesetzt): `true_color`, `perspective`, `smooth_3d`, `battle_shadows`, `dither` sowie Sub-pixel 3D und Depth buffer (alle 1).
+
+- Was der Operator **explizit in `native.ini` setzt, gewinnt weiterhin** — die Fork-Standards sind nur Erst-Werte ohne Datei; die Preset-Bündel (Original/Enhanced/Remaster in `platform/menu.c`) sind bewusst **nicht** geändert. Das Optionsmenü zeigt deshalb in der Zeile „Preset" beim frischen Start „Custom" (unsere Mischung entspricht keinem Bündel).
+- Die Default-Tabelle des Launchers (`launcher/options.c`, `DEF`) spiegelt dieselben Werte, damit Launcher-Anzeige und „Zurücksetzen" dasselbe Bild ergeben.
+- **Upstream-Sync:** genau diese Zeilen (`platform/gfx.c`, `platform/main.c`, `launcher/options.c`, `native.ini.example`, README) sind bevorzugte Merge-Konflikte bei Syncs mit `Feerdus95/dw3-native-port`. Die Fork-Standards sind dann **bewusst zu erhalten** (unsere Werte behalten, Upstream-Änderungen am übrigen Code übernehmen); der Chief prüft nach jedem Sync gegen diese Tabelle.
+
 ## 7. Speicherstände
 
 - `saves/card1.mcd`: Standard-PSX-Memory-Card-Image (erster Start legt formatierte an), lädt auch im Originalspiel/emulator. Extras (BladeGarurumon, Mod-Digimon) in `saves/card1.dw3x` daneben, an den Stand gebunden; Karten-Export/-Import/-Restore über den Launcher mit `saves/backups/`. Details zu Stale-Karten in README („Extra Digimon and your saves").

@@ -8,13 +8,13 @@ int g_renderer;  /* renderer = auto (Direct3D 12 where it can be made, else Open
 int g_res_scale = 1; /* native.ini, the menu */
 int g_depth = 1;
 int g_true_color = 1, g_perspective = 1, g_smooth_3d = 1; /* true_color, perspective, smooth_3d, the menu */
-int g_sharpen, g_brightness, g_gamma, g_saturation; /* sharpen 0 to 10; the others -10 to 10, 0 as the game's */
+int g_sharpen = 2, g_brightness, g_gamma, g_saturation; /* sharpen 0 to 10 (this fork ships 2 as its default); the others -10 to 10, 0 as the game's */
 int g_scanlines, g_integer_scale; /* scanlines 0 to 10; integer_scale = 1: the picture a whole multiple of 240 rows */
-int g_smaa, g_fsr, g_up_mode = 1; /* smaa; fsr: 1 FSR 1, 2 FSR 3.1, 3 DLSS; g_up_mode: 0 DLAA, 1 Quality, 2 Balanced, 3 Performance */
-int g_soft_shadows;
+int g_smaa = 1, g_fsr, g_up_mode = 1; /* smaa (this fork ships it on); fsr: 1 FSR 1, 2 FSR 3.1, 3 DLSS; g_up_mode: 0 DLAA, 1 Quality, 2 Balanced, 3 Performance */
+int g_soft_shadows = 1; /* soft_shadows, the menu; this fork ships it on (its beauty default, see ARCHITECTURE.md) */
 int g_vsync = 1; /* vsync, the menu */
 int g_battle_shadows = 1; /* battle_shadows, the menu (native.h) */
-int g_battle_sky;         /* battle_sky, the menu (native.h) */
+int g_battle_sky = 1;     /* battle_sky, the menu (native.h); this fork ships it on (its beauty default, see ARCHITECTURE.md) */
 uint16_t g_vram_dirty[8]; /* 64x64 blocks of VRAM written since they were uploaded */
 
 static const struct Gfx *s_gfx = &GFX_GL;

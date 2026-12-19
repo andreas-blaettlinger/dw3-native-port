@@ -27,10 +27,11 @@ smooth_3d = 1
 # dithering is then left out
 true_color = 1
 
-# the picture on its way to the window, all 0 as the game's own:
+# the picture on its way to the window: sharpen is 2 in this fork's defaults,
+# the rest 0 as the game's own:
 # sharpen 0 to 10 (contrast-adaptive, keeps edges from ringing);
 # brightness, gamma and saturation -10 to 10. Not on the movies
-sharpen = 0
+sharpen = 2
 brightness = 0
 gamma = 0
 saturation = 0
@@ -44,7 +45,8 @@ scanlines = 0
 integer_scale = 0
 
 # 1: the picture's jagged edges smoothed (SMAA), the rest left sharp
-smaa = 0
+# (on in this fork's defaults)
+smaa = 1
 
 # 1: with render_scale below the window's size, the 3D (the battles) is
 # enlarged to the window by AMD's FSR 1 rather than plainly smoothed;
@@ -69,13 +71,13 @@ battle_shadows = 1
 
 # 1: battles get a sky, darker toward the top, and their stage's far side
 # fades into it with distance (the painted horizon kept clear); 0: the
-# original's flat background
-battle_sky = 0
+# original's flat background (1 in this fork's defaults)
+battle_sky = 1
 
 # 1: the shadows under the characters on the field darken the ground they
 # fall on, with smooth edges at any resolution, instead of the original's grey
-# disc (0)
-soft_shadows = 0
+# disc (0) (1 in this fork's defaults)
+soft_shadows = 1
 
 # 0: no vsync: frames shown at once, which can tear in fullscreen
 vsync = 1
@@ -108,12 +110,13 @@ icons = ps5
 
 # 1-8: the game drawn on the graphics card (OpenGL 3.3) that many times
 # finer than the PSX's 320x240, the 3D vertices with their fractions.
-# Unset: as the window's size, up to 4
+# Unset: 4 in this fork's defaults (upstream: as the window's size, up to 4)
 #render_scale = 4
 
 # 50 as the European original, or 60: the game's own 60 Hz mode (its NTSC
-# timing). Esc in game opens the options menu, which writes this file back
-fps = 50
+# timing). This fork's default is 60: without this line the game starts at
+# 60. Esc in game opens the options menu, which writes this file back
+fps = 60
 
 # 1: holding X advances the texts (outside battles and card games, where X
 # confirms commands). Tab or R3 cycles fast forward (x2, x3, x5), not saved
