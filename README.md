@@ -149,7 +149,7 @@ button can be changed in the options menu's Input tab, **Controls**.
 | | |
 |---|---|
 | Frame rate | 50 (the European original) or 60 (the game's own 60 Hz mode; walking speed follows at the next area) |
-| Preset | the Graphics tab at once: Original (the PlayStation's picture), Enhanced (the port's defaults) or Remaster (those, with soft shadows, the battle sky, SMAA and some sharpening); Custom when the options are at none of them. Brightness, gamma and saturation stay as set |
+| Preset | the Graphics tab at once: Original (the PlayStation's picture), Enhanced (the upstream port's defaults) or Remaster (those, with soft shadows, the battle sky, SMAA and some sharpening); Custom when the options are at none of them (this fork's own beauty defaults, see `ARCHITECTURE.md`, show as Custom). Brightness, gamma and saturation stay as set |
 | Resolution | the 3D drawn 1 to 8 times finer than the PlayStation's 320x240, on the graphics card |
 | Sub-pixel 3D | the 3D's points at their exact place at higher resolutions, without the PlayStation's wobble |
 | Depth buffer | the battle models' polygons in the right order at higher resolutions |
@@ -158,12 +158,12 @@ button can be changed in the options menu's Input tab, **Controls**.
 | Smooth 3D textures | the 3D models' textures smoothed when enlarged, not in blocks; sprites and text stay sharp (with Sub-pixel 3D) |
 | True colour | the colours at 8 bits a channel, without the PlayStation's 5-bit banding (dithering then has no use) |
 | Dithering | the PlayStation's dithering on shaded polygons |
-| Soft shadows | the shadows under the characters on the field darken the ground, with smooth edges, instead of the original's grey disc. Off by default |
+| Soft shadows | the shadows under the characters on the field darken the ground, with smooth edges, instead of the original's grey disc. On by default in this fork |
 | Battle shadows | the Digimon in battle cast their shape on the ground, as the light from above falls (with Sub-pixel 3D and the Depth buffer) |
 | Battle sky and fog | battles get a sky behind the stage and their far side fades into a fog, each stage by its kind (open air, night, rooms, water) in `stages.ini` by the exe, which can be edited; digital, space and technique backdrops are left as they are |
-| Sharpen, Brightness, Gamma, Saturation | a pass over the game's picture (not the movies or this menu): contrast-adaptive sharpening after AMD's FidelityFX CAS, and the colours. All 0 by default, the game's own picture |
+| Sharpen, Brightness, Gamma, Saturation | a pass over the game's picture (not the movies or this menu): contrast-adaptive sharpening after AMD's FidelityFX CAS, and the colours. Brightness, gamma and saturation 0 by default, the game's own picture; sharpen is 2 by default in this fork |
 | Scanlines | dark lines between the game's rows. Off by default |
-| SMAA | the picture's jagged edges smoothed, the rest left sharp (SMAA 1x). Off by default |
+| SMAA | the picture's jagged edges smoothed, the rest left sharp (SMAA 1x). On by default in this fork |
 | Upscaling | FSR 1: with the Resolution below the window's size, the battles' 3D enlarged by AMD's FSR 1 instead of plain smoothing. x64 build, Direct3D 12 only: FSR 3.1 (AMD's two DLLs next to the exe) or DLSS (an NVIDIA RTX card and NVIDIA's four Streamline files), temporal upscalers fed with the game's depth and motion; the launcher's Tools screen downloads their files, the port carries none; turning them on needs a restart. Off by default |
 | Upscaler mode | with FSR 3.1 or DLSS: DLAA, Quality, Balanced or Performance, which sets the render size instead of Resolution |
 | Smooth movies | the movies smoothed when scaled up, or with sharp pixels |
@@ -201,24 +201,24 @@ button can be changed in the options menu's Input tab, **Controls**.
     data = data          ; where the game read from your disc is (relative to the exe)
     fullscreen = 0       ; 1 to start in fullscreen
     scale = 4            ; window size in 320x240 steps (unset: the biggest that fits the screen)
-    render_scale = 4     ; 1-8: the Resolution option (unset: as the window, up to 4)
-    fps = 50             ; 60: the game's own 60 Hz mode
+    render_scale = 4     ; 1-8: the Resolution option (unset: 4 in this fork's defaults; upstream: as the window, up to 4)
+    fps = 60             ; 50: the European original's timing; 60 is this fork's default
     widescreen = 0       ; 1: battles in 16:9 (the window too)
     perspective = 1      ; 0: the 3D's textures warp as on the PlayStation
     smooth_3d = 1        ; 0: the 3D's textures in sharp blocks
     true_color = 1       ; 0: the colours at the PlayStation's 5 bits a channel
     dither = 1           ; 0 turns off the PlayStation's dithering
-    sharpen = 0          ; 1-10: contrast-adaptive sharpening of the picture
+    sharpen = 2          ; 1-10: contrast-adaptive sharpening of the picture (2 in this fork's defaults)
     brightness = 0       ; -10 to 10; gamma and saturation the same
     scanlines = 0        ; 1-10: dark lines between the game's rows
     integer_scale = 0    ; 1: the picture a whole multiple of 240 rows
-    smaa = 0             ; 1: the picture's jagged edges smoothed (SMAA)
+    smaa = 1             ; 1: the picture's jagged edges smoothed (SMAA); on in this fork's defaults
     fsr = 0              ; 1: the 3D enlarged to the window by FSR 1, when render_scale is below it; 2: FSR 3.1 (Direct3D 12 renderer, needs AMD's two DLLs next to the exe: the launcher's Tools screen, **FSR 3.1 files**, downloads them); 3: DLSS (Direct3D 12 renderer, an NVIDIA RTX card, and NVIDIA's four Streamline files next to the exe: the launcher's Tools screen, **DLSS files**, downloads them)
     upscale_mode = 1     ; with fsr = 2 or 3: 0 DLAA, 1 Quality, 2 Balanced, 3 Performance (it sets the render size, not render_scale)
     battle_shadows = 1   ; 0: no shadows in battle
-    battle_sky = 0       ; 1: a sky behind battles, the stage's far side fading into it
+    battle_sky = 1       ; 1: a sky behind battles, the stage's far side fading into it; on in this fork's defaults
     battle_form_name = 0 ; 1: the battle HUD names the partner's current form
-    soft_shadows = 0     ; 1: the field's shadows see-through and smooth
+    soft_shadows = 1     ; 1: the field's shadows see-through and smooth; on in this fork's defaults
     vsync = 1            ; 0: frames shown at once, which can tear
     renderer = auto      ; x64 build: auto, d3d12 or gl (OpenGL takes over if Direct3D 12 fails)
     smooth_movies = 1    ; 0 shows the movies with sharp pixels

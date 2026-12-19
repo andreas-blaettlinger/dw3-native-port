@@ -82,7 +82,8 @@ static int load_boot_image(void) {
    sharpen = 0-10, brightness, gamma, saturation = -10 to 10, scanlines = 0-10, integer_scale = 0/1, smaa = 0/1, fsr = 0/1,
    vsync = 0/1, inactive_window = 0 nothing / 1 mute / 2 pause;
    the options menu (menu.c) writes them back */
-static int s_fullscreen, s_scale, s_fps60, s_res_set; /* s_scale 0: from the screen */
+static int s_fullscreen, s_scale, s_res_set; /* s_scale 0: from the screen */
+static int s_fps60 = 1; /* this fork's default: fps 60 with no native.ini; fps = 50 there restores the original timing */
 extern int NTSC_MODE;
 int g_debug, g_smooth_movies = 1, g_log;
 
@@ -414,14 +415,16 @@ int main(int argc, char **argv) {
     }
     if (s_scale == 0) {
         /* the biggest whole multiple of 320x240 that fits the screen, title bar
-           and taskbar aside: the PSX's pixels even; the 3D as fine, up to 4x */
+           and taskbar aside: the PSX's pixels even */
         SDL_Rect usable = {0, 0, 960, 720};
 
         SDL_InitSubSystem(SDL_INIT_VIDEO);
         SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &usable);
         s_scale = SDL_max(1, SDL_min(usable.w / (g_widescreen ? 427 : 320), (usable.h - 40) / 240));
         if (!s_res_set) {
-            g_res_scale = SDL_min(s_scale, 4);
+            /* this fork's beauty default (ARCHITECTURE.md): the 3D renders 4x fine even with
+               no render_scale in native.ini; upstream took the window's size, up to 4 */
+            g_res_scale = 4;
         }
     }
     if (!load_boot_image() || !video_init(s_scale, s_fullscreen)) {
